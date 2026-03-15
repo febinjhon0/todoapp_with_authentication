@@ -1,0 +1,22 @@
+<h2>Todo List</h2>
+
+<a href="/logout/">Logout</a>
+
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+
+<button type="submit">Add Task</button>
+</form>
+
+<hr>
+
+{% for task in tasks %}
+
+<p>
+{{ task.title }}
+
+<a href="/delete/{{task.id}}">Delete</a>
+</p>
+
+{% endfor %}
